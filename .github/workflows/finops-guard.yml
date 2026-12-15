@@ -1,0 +1,35 @@
+name: FinOps Guard
+
+# Bu dosya scripts/bootstrap.ps1 tarafından üretilmiştir (veya şablondan kopyalanmıştır).
+# Her Pull Request'te Infracost + P90 tahmini, OPA bütçe/politika kapıları ve Checkov çalıştırır.
+
+on:
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+  id-token: write
+  pull-requests: write
+
+concurrency:
+  group: finops-guard-pr-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  finops-guard:
+    uses: EmirSlhSnbl/cost-aware-cicd-aws/.github/workflows/finops-guard.yml@main
+    with:
+      terraform_dir: "terraform/envs/dev"
+      config_path: "finops-guard.yml"
+      aws_region: "eu-central-1"
+      aws_plan_role_arn: ${{ vars.AWS_PLAN_ROLE_ARN }}
+      run_terraform_plan: true
+      run_security: true
+      checkov_dir: "terraform"
+      enable_advisor: false
+      guard_repo: "EmirSlhSnbl/cost-aware-cicd-aws"
+      guard_ref: "main"
+    secrets:
+      INFRACOST_API_KEY: ${{ secrets.INFRACOST_API_KEY }}
+      ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
