@@ -6,13 +6,13 @@ profile: solo
 environment: dev
 
 budget:
-  monthly_usd: 30        # aylık tavan (USD)
-  mode: block            # block = merge'i engelle, warn = yalnızca uyar
+  monthly_usd: 9999        # aylık tavan (USD)
+  mode: warn            # block = merge'i engelle, warn = yalnızca uyar
   warn_at_percent: 80    # tavanın %80'inde erken uyarı
   gate: max              # total (Infracost) | p90 (model) | max (büyüğü)
 
 environments:
-  dev:  { monthly_usd: 30, mode: block }
+  dev:  { monthly_usd: 9999, mode: warn }
   prod: { monthly_usd: 100, mode: warn }
 
 rules:

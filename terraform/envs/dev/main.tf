@@ -24,12 +24,12 @@ provider "aws" {
 
 variable "cpu" {
   type    = number
-  default = 256
+  default = 5024
 }
 
 variable "memory" {
   type    = number
-  default = 512
+  default = 4096
 }
 
 variable "desired_count" {
